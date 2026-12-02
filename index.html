@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="广告设计师王行锐的个人经历、营销视觉与 AI 视频作品，以及完整简历。">
+  <meta name="theme-color" content="#171a18">
+  <title>王行锐 / 个人作品集</title>
+  <script>
+    if ((!location.hash || location.hash === "#top") && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("opening-pending");
+      setTimeout(() => document.documentElement.classList.remove("opening-pending"), 1800);
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="border-glow.css">
+  <link rel="stylesheet" href="resume.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">跳到作品</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#top" class="wordmark" aria-label="王行锐，回到首页"><span class="mark" aria-hidden="true">王</span><span class="wordmark-name">王行锐</span></a>
+      <nav aria-label="页面导航">
+        <a href="#about">关于我</a>
+        <a href="#journey-experience">经历</a>
+        <a href="#work">作品</a>
+        <a href="#strength">优势</a>
+        <a href="#contact">简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-opening" aria-hidden="true"><span class="hero-opening-field"></span><span class="hero-opening-line"></span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">WANG XINGRUI / PORTFOLIO</p>
+          <div class="motion-heading-mask"><h1 id="hero-title">王行锐</h1></div>
+          <div class="motion-heading-mask"><p class="hero-role">广告设计与 AI 视觉</p></div>
+          <p class="hero-description">以抖音竞价广告为主，制作营销落地页、短视频与三维视觉作品。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#journey-experience">查看工作经历</a>
+            <a class="button outline" href="#contact">查看简历</a>
+          </div>
+        </div>
+        <div class="hero-portrait">
+          <img src="media/cartoon-portrait.webp" width="1024" height="1024" alt="王行锐的卡通头像，身穿黑色礼服并佩戴领结" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div>
+          <div class="motion-heading-mask"><p class="eyebrow motion-kicker">ABOUT</p></div>
+          <h2 id="about-title">关于我</h2>
+          <p class="about-description">从电商店铺视觉到抖音广告全案，我的工作逐步扩展到脚本、视频和落地页。现在也用 AI 制作广告视频、漫剧和营销页面。</p>
+        </div>
+        <dl class="about-metrics">
+          <div><dt>广告设计行业经验</dt><dd>6 年</dd></div>
+          <div><dt>累计服务的甲方客户</dt><dd>近 300 家</dd></div>
+          <div><dt>单条视频获客成本降幅</dt><dd>50%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="journey" id="journey-experience" aria-labelledby="journey-title">
+      <div class="wrap journey-layout">
+        <div class="journey-heading">
+          <div class="motion-heading-mask"><p class="eyebrow motion-kicker">WORK EXPERIENCE</p></div>
+          <h2 id="journey-title">工作经历</h2>
+          <p>从电商视觉到抖音广告，负责从创意到上线的视觉交付。</p>
+          <nav class="journey-nav" aria-label="按年份查看工作经历">
+            <a href="#journey-current">2022 — 至今</a>
+            <a href="#journey-ecommerce">2020 — 2022</a>
+          </nav>
+          <a class="journey-full" href="#resume-experience">查看简历中的完整经历</a>
+        </div>
+        <ol class="journey-list">
+          <li id="journey-current">
+            <article class="journey-card">
+              <p class="journey-date"><time datetime="2022-06">2022.06</time> — 至今</p>
+              <h3>江苏巨量搜索网络技术有限公司</h3>
+              <p class="journey-role">广告设计</p>
+              <p class="journey-detail">为多家上市公司制作抖音广告视频和营销落地页，独立完成脚本、剪辑与页面设计，并与投放团队一起测试和迭代素材。</p>
+              <button type="button" class="journey-projects" data-filter-link="campaign">查看相关的抖音竞价项目</button>
+            </article>
+          </li>
+          <li id="journey-ecommerce">
+            <article class="journey-card">
+              <p class="journey-date"><time datetime="2020-07">2020.07</time> — <time datetime="2022-06">2022.06</time></p>
+              <h3>苏州市马格玛网络科技有限公司</h3>
+              <p class="journey-role">电商设计主管</p>
+              <p class="journey-detail">负责店铺整体视觉与品牌物料，制作主图、详情页和首页等内容。项目覆盖家具、酒店布草与电动工具等品类。</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="motion-heading-mask"><p class="eyebrow motion-kicker">SELECTED WORK</p></div>
+            <h2 id="work-title">个人作品</h2>
+          </div>
+          <p id="project-count" class="project-count" role="status"></p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="筛选作品">
+          <button type="button" data-group="all" aria-pressed="true">全部</button>
+          <button type="button" data-group="campaign" aria-pressed="false">抖音竞价</button>
+          <button type="button" data-group="ai-page" aria-pressed="false">AI 营销页</button>
+          <button type="button" data-group="ai-ad" aria-pressed="false">AI 广告视频</button>
+          <button type="button" data-group="ai-comic" aria-pressed="false">AI 漫剧</button>
+          <button type="button" data-group="export" aria-pressed="false">外贸视频</button>
+          <button type="button" data-group="render" aria-pressed="false">建模渲染</button>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+        <div class="more-wrap"><button type="button" class="button more" id="show-more" hidden>查看全部作品</button></div>
+        <noscript><p>开启 JavaScript 即可浏览项目详情。<a href="media/resume.pdf">查看简历 PDF</a></p></noscript>
+      </div>
+    </section>
+
+    <section class="strength" id="strength" aria-labelledby="strength-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="motion-heading-mask"><p class="eyebrow motion-kicker">WHAT I DO</p></div><h2 id="strength-title">个人优势</h2></div>
+        </div>
+        <div class="strength-list">
+          <article><h3>营销视觉设计</h3><p>把产品卖点、应用场景和规格信息整理成营销页面，覆盖消费品和工业产品。</p><button type="button" data-filter-link="campaign">查看抖音竞价作品</button></article>
+          <article>
+            <h3>AI 视频创作</h3>
+            <p>用 AI 表达产品与故事，作品包括商品广告、动画短片和漫剧。</p>
+            <div class="strength-actions">
+              <button type="button" data-filter-link="ai-ad">查看 AI 广告视频</button>
+              <button type="button" data-filter-link="ai-comic">查看 AI 漫剧</button>
+            </div>
+          </article>
+          <article><h3>三维建模与渲染</h3><p>通过建模、材质和灯光表现产品形态，作品包括电竞椅、收银台和渲染图集。</p><button type="button" data-filter-link="render">查看建模渲染作品</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume" id="contact" aria-labelledby="resume-title">
+      <div class="resume-top">
+        <div class="wrap resume-intro">
+          <div>
+            <div class="motion-heading-mask"><p class="eyebrow motion-kicker">RÉSUMÉ</p></div>
+            <h2 id="resume-title">个人简历</h2>
+            <p class="resume-name">王行锐</p>
+            <ul class="resume-profile" aria-label="求职信息">
+              <li>6 年工作经验</li>
+              <li>求职意向<span>广告设计</span></li>
+              <li>期望薪资<span>6–8K</span></li>
+              <li>期望城市<span>苏州</span></li>
+            </ul>
+            <ul class="resume-contact" aria-label="基本信息与联系方式">
+              <li>男 · 28 岁</li>
+              <li><a href="tel:13094945320">13094945320</a></li>
+              <li><a href="mailto:2587873176@qq.com">2587873176@qq.com</a></li>
+            </ul>
+          </div>
+          <div class="resume-actions">
+            <a href="media/resume.pdf" target="_blank" rel="noopener" class="button primary">打开 PDF</a>
+            <a href="media/resume.pdf" download="王行锐-简历.pdf" class="button outline">下载简历</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap resume-body">
+        <nav class="resume-nav" aria-label="简历目录">
+          <a href="#resume-strength">个人优势</a>
+          <a href="#resume-skills">专业技能</a>
+          <a href="#resume-experience">工作经历</a>
+          <a href="#resume-projects">项目经历</a>
+        </nav>
+
+        <section id="resume-strength" class="resume-section" aria-labelledby="resume-strength-title">
+          <h3 id="resume-strength-title">个人优势</h3>
+          <ol class="resume-advantages">
+            <li><strong>六年经验</strong><p>6 年抖音竞价广告设计行业经验，服务过多家上市公司，能够高效完成从创意构思到成品输出的全流程设计工作。</p></li>
+            <li><strong>技能掌握</strong><p>熟练掌握剪映、PR、PS、Rhino 3D、KeyShot 等专业设计软件，具备独立完成视觉创意、动态设计及 3D 渲染的能力，作品多次获得客户及团队认可。</p></li>
+            <li><strong>AI 创作</strong><p>掌握 AI 内容生产流程，能运用 Codex、即梦、小云雀等工具完成 AI 漫剧、AI 广告视频与 AI 营销页的创意与制作，覆盖图文、视频和网页内容。</p></li>
+            <li><strong>转化成果</strong><p>通过 A/B 测试与前 3 秒素材迭代，单条视频获客成本<strong class="resume-metric">降低 50%</strong>，广告点击率<strong class="resume-metric">提升 30% 以上</strong>。</p></li>
+            <li><strong>沟通与协作</strong><p>性格稳重且富有活力，具备良好的沟通能力和团队合作精神，注重用户体验与设计细节，保持严谨务实的工作态度。</p></li>
+          </ol>
+        </section>
+
+        <section id="resume-skills" class="resume-section" aria-labelledby="resume-skills-title">
+          <h3 id="resume-skills-title">专业技能</h3>
+          <dl class="resume-skills">
+            <div><dt>视频剪辑</dt><dd>剪映、PR、AE，短视频剪辑、广告片制作与动态视觉设计。</dd></div>
+            <div><dt>平面视觉</dt><dd>PS 素材生成、海报、落地页及平面物料，短视频广告全链路视觉产出。</dd></div>
+            <div><dt>三维渲染</dt><dd>Rhino 3D 建模、KeyShot 写实渲染与效果图输出。</dd></div>
+            <div><dt>AI 创意</dt><dd>AI 绘图辅助创意，AI 广告视频、漫剧与营销页产出。</dd></div>
+          </dl>
+        </section>
+
+        <section id="resume-experience" class="resume-section" aria-labelledby="resume-experience-title">
+          <h3 id="resume-experience-title">工作经历</h3>
+          <div class="resume-history">
+            <article class="resume-entry">
+              <header class="resume-entry-header">
+                <div><h4>江苏巨量搜索网络技术有限公司</h4><p>广告设计</p></div>
+                <p><time datetime="2022-06">2022.06</time> – 至今</p>
+              </header>
+              <h5>工作内容</h5>
+              <ul>
+                <li><strong>抖音广告全案设计与落地</strong>。主导创意方向并协同投放团队优化，为多家上市公司提供广告视频及营销落地页定制服务，独立完成脚本撰写、视频剪辑与落地页视觉设计，确保内容符合品牌调性并支撑获客目标。</li>
+                <li><strong>短视频素材优化与转化提升</strong>。根据平台要求与算法规律优化素材，通过测试提升点击率，配合投放团队迭代素材版本和承接页体验，支撑客户广告稳定投放。</li>
+                <li><strong>活动页设计与用户参与度提升</strong>。独立完成活动营销页面的设计与装修，搭建抖音活动页，提升用户参与度与落地页转化率。</li>
+              </ul>
+              <h5>业绩</h5>
+              <ul>
+                <li><strong>全链路交付</strong>。独立完成视频及营销页面创意设计，从脚本构思到视觉呈现全流程负责。</li>
+                <li><strong>效果反馈</strong>。依据市场反馈持续更新投放素材，提升客户广告综合点击率，助力客户续费率提升。服务过多家百万级消耗客户。</li>
+                <li><strong>动态视觉</strong>。运用 PR、PS、Seedance、Codex 等工具完成动态设计，配合运营团队完成营销页的视觉支持。</li>
+              </ul>
+            </article>
+            <article class="resume-entry">
+              <header class="resume-entry-header">
+                <div><h4>苏州市马格玛网络科技有限公司</h4><p>电商设计主管</p></div>
+                <p><time datetime="2020-07">2020.07</time> – <time datetime="2022-06">2022.06</time></p>
+              </header>
+              <h5>工作内容</h5>
+              <p>负责产品研究与用户分析，提炼产品功能与核心卖点。承担店铺全案视觉装修，输出主图、详情页、首页、Banner 等电商素材。统筹品牌及产品视觉形象规划，完成日常宣传策划、海报、彩页、平面广告与企业宣传物料的设计、图文处理与创意优化。跨部门协同，提供视觉美学支持，保障项目落地。</p>
+              <h5>业绩</h5>
+              <p>服务上百家客户，熟悉家具、酒店布草、电动工具领域，操盘百万级酒店布草视觉项目。擅长创意、版式与色彩质感把控，沟通良好、责任心强、善于团队协作。熟练使用 PS、Rhino、PR、剪映，精通淘宝天猫直通车车图创意设计。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="resume-projects" class="resume-section" aria-labelledby="resume-projects-title">
+          <h3 id="resume-projects-title">项目经历</h3>
+          <article class="resume-entry">
+            <header class="resume-entry-header">
+              <div><h4>广告营销设计项目</h4><p>设计师</p></div>
+              <p><time datetime="2022-06">2022.06</time> – 至今</p>
+            </header>
+            <h5>项目内容</h5>
+            <p>曾为多家上市公司客户提供全套广告营销设计。针对客户首次投放、缺乏平台投放经验的痛点，与客户明确审美偏好，依据各平台素材规格与审核标准优化短视频素材。累计服务近 300 家甲方客户，长期续存客户 100 多家。服务过 60 多家广告消耗达到 20 万及以上的客户。</p>
+            <h5>业绩</h5>
+            <p>客户首次投放广告时，对平台素材规范不熟悉，初期素材点击率偏低，线索成本偏高。</p>
+            <ul>
+              <li>主导与客户沟通审美方向与投放目标，结合平台视频规格及审核规则优化广告素材，提升合规性与吸引力。</li>
+              <li>通过封面设计、前 3 秒钩子设置、画面节奏把控及核心卖点突出，完成多版视频迭代与 A/B 测试，提升用户点击意愿。</li>
+              <li>素材优化后，点击率显著提升，客户线索获取成本下降。</li>
+            </ul>
+            <a class="resume-work-link" href="#work">查看作品案例</a>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 王行锐</span><a href="#top">回到顶部</a></div></footer>
+
+  <dialog id="project-dialog" aria-labelledby="detail-title">
+    <header class="detail-header">
+      <div><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2></div>
+      <form method="dialog"><button type="submit" class="close" autofocus aria-label="关闭作品详情">×</button></form>
+    </header>
+    <div class="detail-media" id="detail-media"></div>
+  </dialog>
+</body>
+</html>

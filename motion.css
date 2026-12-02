@@ -1,0 +1,66 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-opening {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.opening-pending .hero-opening { display: block; }
+
+.hero-opening-field,
+.hero-opening-line {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-opening-field {
+  inset: 0;
+  background: linear-gradient(112deg, #0e1510 24%, #1b2a1c 100%);
+}
+
+.hero-opening-line {
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent) 0 2px, transparent 2px);
+  visibility: hidden;
+}
+
+.motion-heading-mask { overflow: hidden; }
+.hero-copy h1, .hero-role, .motion-kicker { transform-origin: left bottom; }
+
+.motion-kicker {
+  padding-block: .045em .075em;
+  font: 870 clamp(2.65rem, 6.5vw, 5.85rem)/.96 var(--sans);
+  letter-spacing: -.058em;
+}
+
+.journey-heading .motion-kicker {
+  max-width: 10ch;
+  font-size: clamp(1.95rem, 4.48vw, 4.55rem);
+}
+
+.motion-heading-mask + h2 {
+  margin-top: 10px;
+  font-size: clamp(1.6rem, 3.2vw, 2.65rem);
+  letter-spacing: -.035em;
+}
+
+.hero-portrait { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .motion-kicker { font-size: clamp(2.48rem, 10.5vw, 4rem); }
+  .journey-heading .motion-kicker { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-opening { display: none !important; }
+}
