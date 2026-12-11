@@ -5,7 +5,10 @@ const showMore = document.querySelector("#show-more");
 const dialog = document.querySelector("#project-dialog");
 const detailMedia = document.querySelector("#detail-media");
 const previewCount = 6;
-let group = "all";
+const filterButtons = new Map([...filters.querySelectorAll("[data-group]")]
+  .map(button => [button.dataset.group, button]));
+const initialGroup = new URLSearchParams(location.search).get("category");
+let group = filterButtons.has(initialGroup) ? initialGroup : "all";
 let expanded = false;
 let opener = null;
 let currentProject = null;
@@ -36,7 +39,8 @@ function projectCard(project) {
   info.className = "project-info";
   const category = document.createElement("span");
   category.className = "project-category";
-  category.textContent = project.category + (project.video && !project.category.endsWith("视频") ? " · 视频" : "");
+  const label = project.category;
+  category.textContent = label + (project.video && !label.endsWith("视频") ? " · 视频" : "");
   const title = document.createElement("span");
   title.className = "project-title";
   title.textContent = project.title;
@@ -72,7 +76,7 @@ function renderProjects() {
   grid.replaceChildren(...visible.map(projectCard));
   count.textContent = matches.length + " 个项目";
   showMore.hidden = visible.length === matches.length;
-  for (const button of filters.querySelectorAll("button")) {
+  for (const button of filterButtons.values()) {
     button.setAttribute("aria-pressed", String(button.dataset.group === group));
   }
 }

@@ -387,5 +387,115 @@ const projects = [
       }
     ],
     "cover": "media/render-studies-cover.webp"
+  },
+  {
+    "id": "feed-cleaning-franchise",
+    "group": "feed-video",
+    "title": "清洁类产品招商加盟",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-cleaning-franchise.mp4",
+    "duration": 63,
+    "portrait": true,
+    "cover": "media/feed-cleaning-franchise-cover.webp"
+  },
+  {
+    "id": "feed-media-franchise",
+    "group": "feed-video",
+    "title": "招商加盟新媒体",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-media-franchise.mp4",
+    "duration": 45,
+    "portrait": true,
+    "cover": "media/feed-media-franchise-cover.webp"
+  },
+  {
+    "id": "feed-feizhuo",
+    "group": "feed-video",
+    "title": "飞卓",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-feizhuo.mp4",
+    "duration": 27,
+    "portrait": true,
+    "cover": "media/feed-feizhuo-cover.webp"
+  },
+  {
+    "id": "feed-colorimeter",
+    "group": "feed-video",
+    "title": "爱色丽色差仪",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-colorimeter.mp4",
+    "duration": 28,
+    "portrait": true,
+    "cover": "media/feed-colorimeter-cover.webp"
+  },
+  {
+    "id": "feed-lawyer",
+    "group": "feed-video",
+    "title": "定当律师口播",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-lawyer.mp4",
+    "duration": 22,
+    "portrait": true,
+    "cover": "media/feed-lawyer-cover.webp"
+  },
+  {
+    "id": "feed-jinchangsheng",
+    "group": "feed-video",
+    "title": "晋昌盛",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-jinchangsheng.mp4",
+    "duration": 55,
+    "portrait": true,
+    "cover": "media/feed-jinchangsheng-cover.webp"
+  },
+  {
+    "id": "feed-outdoor-lighting",
+    "group": "feed-video",
+    "title": "户外照明",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-outdoor-lighting.mp4",
+    "duration": 30,
+    "portrait": true,
+    "cover": "media/feed-outdoor-lighting-cover.webp"
+  },
+  {
+    "id": "feed-processing-equipment",
+    "group": "feed-video",
+    "title": "加工设备处理",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-processing-equipment.mp4",
+    "duration": 54,
+    "portrait": true,
+    "cover": "media/feed-processing-equipment-cover.webp"
+  },
+  {
+    "id": "feed-nonmetal-welding",
+    "group": "feed-video",
+    "title": "非金属焊接",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-nonmetal-welding.mp4",
+    "duration": 53,
+    "portrait": true,
+    "cover": "media/feed-nonmetal-welding-cover.webp"
+  },
+  {
+    "id": "feed-dayue-laser",
+    "group": "feed-video",
+    "title": "大粤激光",
+    "category": "信息流视频",
+    "images": [],
+    "video": "media/feed-dayue-laser.mp4",
+    "duration": 77,
+    "portrait": true,
+    "cover": "media/feed-dayue-laser-cover.webp"
   }
 ];
