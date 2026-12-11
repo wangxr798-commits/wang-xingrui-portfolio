@@ -25,6 +25,7 @@
     let opening;
     if (playOpening) {
       opening = gsap.timeline({ defaults: { ease: "power3.out" } });
+      if (matchMedia("(max-width: 700px)").matches) opening.timeScale(1.45);
       opening
         .set(overlay, { display: "block" })
         .fromTo(".hero-opening-field", { clipPath: open },

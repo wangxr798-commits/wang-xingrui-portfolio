@@ -13,6 +13,10 @@ let expanded = false;
 let opener = null;
 let currentProject = null;
 
+function useLightMedia() {
+  return matchMedia("(max-width: 700px)").matches || navigator.connection?.saveData;
+}
+
 function projectCard(project) {
   const card = document.createElement("a");
   card.className = "project border-glow-card border-glow-card--light";
@@ -22,9 +26,10 @@ function projectCard(project) {
   const cover = document.createElement("span");
   cover.className = "project-cover";
   const image = document.createElement("img");
-  image.src = project.cover;
+  image.src = useLightMedia() && project.mobileCover ? project.mobileCover : project.cover;
   image.alt = "";
   image.loading = "lazy";
+  image.decoding = "async";
   image.width = 840;
   image.height = 600;
   cover.append(image);
@@ -81,46 +86,88 @@ function renderProjects() {
   }
 }
 
-function showProject(project) {
+function clearDetailMedia() {
+  const previous = detailMedia.querySelector("video");
+  if (previous) {
+    previous.pause();
+    previous.removeAttribute("src");
+    previous.load();
+  }
+  detailMedia.replaceChildren();
+}
+
+function detailLink(src, label) {
+  const link = document.createElement("a");
+  link.className = "detail-asset-link";
+  link.href = src;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = label;
+  return link;
+}
+
+function detailImage(src, width, height, alt) {
+  const image = document.createElement("img");
+  image.width = width;
+  image.height = height;
+  image.alt = alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.src = src;
+  return image;
+}
+
+function showProject(project, playNow) {
   if (currentProject === project.id && dialog.open) return;
   currentProject = project.id;
   document.querySelector("#detail-title").textContent = project.title;
   document.querySelector("#detail-category").textContent = project.category;
-  detailMedia.replaceChildren();
+  clearDetailMedia();
+  const lightMedia = useLightMedia();
+  let video;
 
   if (project.video) {
-    const video = document.createElement("video");
-    video.src = project.video;
+    video = document.createElement("video");
+    const videoSource = lightMedia && project.mobileVideo ? project.mobileVideo : project.video;
     video.controls = true;
     video.playsInline = true;
-    video.preload = "metadata";
-    video.poster = project.cover;
+    video.preload = playNow ? "auto" : "metadata";
+    video.poster = lightMedia && project.mobileCover ? project.mobileCover : project.cover;
     video.classList.toggle("portrait", project.portrait);
     video.setAttribute("aria-label", project.title + "视频");
-    const fallback = document.createElement("a");
-    fallback.href = project.video;
-    fallback.textContent = "打开视频";
-    video.append(fallback);
+    video.append(detailLink(project.video, "打开视频"));
+    video.src = videoSource;
     detailMedia.append(video);
+    if (videoSource !== project.video) detailMedia.append(detailLink(project.video, "打开高清版"));
   }
   project.images.forEach((asset, index) => {
-    const image = document.createElement("img");
-    image.src = asset.src;
-    image.alt = project.title + (project.images.length > 1 ? "，图 " + (index + 1) : "");
-    image.width = asset.width;
-    image.height = asset.height;
-    image.loading = "lazy";
-    detailMedia.append(image);
+    const alt = project.title + (project.images.length > 1 ? "，图 " + (index + 1) : "");
+    const strip = lightMedia && asset.mobileStrip;
+    if (!strip) {
+      detailMedia.append(detailImage(asset.src, asset.width, asset.height, alt));
+      return;
+    }
+    const panel = document.createElement("div");
+    panel.className = "detail-image-strip";
+    panel.style.width = strip.width + "px";
+    panel.setAttribute("role", "img");
+    panel.setAttribute("aria-label", alt);
+    for (let offset = 0, number = 1; offset < strip.height; offset += strip.tileHeight, number++) {
+      const src = strip.prefix + "-" + number + ".webp";
+      panel.append(detailImage(src, strip.width, Math.min(strip.tileHeight, strip.height - offset), ""));
+    }
+    detailMedia.append(detailLink(asset.src, "查看完整大图"), panel);
   });
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  if (playNow && video) video.play().catch(() => {});
 }
 
-function syncProject() {
+function syncProject(playNow = false) {
   const id = location.hash.startsWith("#project/") ? location.hash.slice(9) : "";
   const project = projects.find(item => item.id === id);
   if (project) {
-    showProject(project);
+    showProject(project, playNow);
   } else if (dialog.open) {
     dialog.close();
   }
@@ -153,7 +200,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   opener = link;
   history.pushState({ fromPortfolio: true }, "", link.hash);
-  syncProject();
+  syncProject(true);
 });
 
 dialog.addEventListener("click", event => {
@@ -166,8 +213,7 @@ dialog.addEventListener("click", event => {
 
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
-  detailMedia.querySelector("video")?.pause();
-  detailMedia.replaceChildren();
+  clearDetailMedia();
   currentProject = null;
   if (location.hash.startsWith("#project/")) {
     if (history.state?.fromPortfolio) history.back();
@@ -191,7 +237,7 @@ function updateNav() {
   }
 }
 
-window.addEventListener("hashchange", syncProject);
+window.addEventListener("hashchange", () => syncProject());
 window.addEventListener("scroll", updateNav, { passive: true });
 window.addEventListener("resize", updateNav);
 renderProjects();

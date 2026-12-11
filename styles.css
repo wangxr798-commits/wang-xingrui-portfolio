@@ -188,6 +188,9 @@ dialog::backdrop { background: #101410c4; }
 .detail-media img { height: auto; border-radius: 4px; }
 .detail-media video { display: block; width: 100%; max-height: 68vh; background: var(--ink); border-radius: 4px; }
 .detail-media video.portrait { width: min(100%, 390px); }
+.detail-image-strip { max-width: 100%; }
+.detail-media .detail-image-strip img { width: 100%; border-radius: 0; }
+.detail-asset-link { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 940px) {
   .wrap { width: calc(100% - 64px); }
   .hero-inner { min-height: 0; }
@@ -204,6 +207,7 @@ dialog::backdrop { background: #101410c4; }
   .hero-inner { grid-template-columns: 1fr; gap: 39px; padding-block: 53px 45px; }
   .hero-portrait { justify-self: start; width: min(100%, 440px); }
   .hero-portrait img { aspect-ratio: 1.2; object-position: 50% 18%; }
+  .detail-media video.portrait { width: min(100%, 38.25vh); aspect-ratio: 9 / 16; object-fit: contain; }
   .hero-actions { margin-top: 23px; }
   .about-layout, .journey-layout { grid-template-columns: 1fr; gap: 31px; }
   .about-metrics { gap: 12px; }

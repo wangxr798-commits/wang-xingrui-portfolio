@@ -7,20 +7,20 @@
   <meta name="theme-color" content="#171a18">
   <title>王行锐 / 个人作品集</title>
   <script>
-    if ((!location.hash || location.hash === "#top") && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    if ((!location.hash || location.hash === "#top") && !navigator.connection?.saveData && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       document.documentElement.classList.add("opening-pending");
       setTimeout(() => document.documentElement.classList.remove("opening-pending"), 1800);
     }
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=media-lite">
   <link rel="stylesheet" href="border-glow.css">
   <link rel="stylesheet" href="resume.css">
   <link rel="stylesheet" href="motion.css">
-  <script src="projects.js?v=20261211" defer></script>
-  <script src="app.js?v=20261211" defer></script>
+  <script src="projects.js?v=media-lite" defer></script>
+  <script src="app.js?v=media-lite" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="motion.js" defer></script>
+  <script src="motion.js?v=media-lite" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#work">跳到作品</a>
@@ -52,7 +52,10 @@
           </div>
         </div>
         <div class="hero-portrait">
-          <img src="media/cartoon-portrait.webp" width="1024" height="1024" alt="王行锐的卡通头像，身穿黑色礼服并佩戴领结" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 700px)" srcset="media/lite/cartoon-portrait.webp">
+            <img src="media/cartoon-portrait.webp" width="1024" height="1024" alt="王行锐的卡通头像，身穿黑色礼服并佩戴领结" fetchpriority="high">
+          </picture>
         </div>
       </div>
     </section>
